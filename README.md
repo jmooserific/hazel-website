@@ -72,7 +72,7 @@ internal name of its targets, module and source folder, so paths into it like
 
 | File | What it is |
 |---|---|
-| *(inline in `index.html`)* | A real cut from `PuzzleEngine`, 63 pieces (a 64 target lands on a 7×9 grid), seed 9. Drawn with `stroke="currentColor"` so CSS themes it. Sits in the reading column beside the paragraph that explains it. |
+| *(inline in `index.html`)* | A real Ribbon cut from `PuzzleEngine`, 63 pieces (a 64 target lands on a 7×9 grid), seed 9. Drawn with `stroke="currentColor"` so CSS themes it. Sits in the reading column beside the paragraph that explains it. |
 | `assets/og.png` | The same engine and seed, 12 pieces, rendered flat for link previews. Far fewer pieces because a 63-piece cut turns to mush at thumbnail size. |
 | `assets/apple-touch-icon.png`, `assets/favicon.png` | The app icon, exported from `AppIcon.icon` by Icon Composer's `ictool`. See *Regenerating the icon*. |
 | *(inline in `index.html`)* | The wordmark, outlined. Same string, face, per-pair kern table and gradient ink as `Joinery/Home/HomeWordmark.swift`. |
