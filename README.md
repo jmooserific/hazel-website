@@ -43,8 +43,8 @@ load fine.
 
 ## The landing page
 
-Wordmark, video, App Store badge, a few sentences, in that order and on one
-axis. It's short on purpose: the App Store listing carries the detail and the
+Wordmark, video, App Store badge, a few sentences, flush left on one
+shared edge. Paragraphs are never centered. It's short on purpose: the App Store listing carries the detail and the
 screenshots, and this page's job is to get someone there. The sentences follow
 the listing (`docs/app-store/listing.md` in the app repo), so when that changes,
 check them, along with the meta description and the Open Graph tags.

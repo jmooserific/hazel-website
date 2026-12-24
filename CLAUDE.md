@@ -20,7 +20,8 @@ The short version, plus how it applies to this site:
 - One person telling a friend about something he made. First person singular,
   never "we". Brief, warm, and glad rather than boastful.
 - Specifics over adjectives: names, numbers, and the physical table.
-- Explain unfamiliar ideas the first time they appear on a page. Don't explain everyday puzzle words like knob or
+- Explain unfamiliar ideas the first time they appear on a page. Don't explain
+  everyday puzzle words like knob or
   border; that talks down to the reader.
 - Leave the page title and subtitle ("Jigsaw puzzles cut from scratch") alone
   unless asked. The guide's subtitle sample is for the App Store, not the site.
@@ -39,6 +40,7 @@ comes first. If its substance changes, update the date at the top.
 
 - The home page is deliberately short: wordmark, video, badge, a few sentences
   that follow the App Store listing. `README.md` says why. Keep it in step.
+- Never center a paragraph. Text is set flush left.
 - Keep the title, meta description and Open Graph tags in step with the home
   page's opening.
 

@@ -200,25 +200,28 @@ a:focus-visible {
 
 /* The landing page -------------------------------------------------------
  *
- * Wordmark, video, badge, a few sentences, all on one axis. The sizes are
- * chosen so that the badge is on screen without scrolling on a phone and on a
- * laptop; check that if anything above it grows. */
+ * Wordmark, video, badge, a few sentences, all set flush left on the video's
+ * left edge. The column is the video's width, capped by the window's height so
+ * that the badge is on screen without scrolling on a phone and on a laptop;
+ * check that if anything above it grows. */
 
 .landing {
+  --column: min(64rem, max(30rem, 50vh * 1920 / 824));
+  grid-template-columns:
+    [full-start] minmax(1.5rem, 1fr)
+    [text-start] minmax(0, var(--column)) [text-end]
+    minmax(1.5rem, 1fr) [full-end];
   padding: 2.5rem 0 3rem;
-  text-align: center;
 }
 
-.landing .wordmark { justify-content: center; }
-
+/* On a phone the video runs edge to edge and is cropped to 4:3, because the
+ * whole frame at that width is a strip under 170px tall. Wider screens get the
+ * whole frame. */
 .landing .header-video {
   grid-column: full;
   margin: 1.75rem 0 0;
 }
 
-/* On a phone the video runs edge to edge and is cropped to 4:3, because the
- * whole frame at that width is a strip under 170px tall. Wider screens get the
- * whole frame. The height cap keeps the badge in view on a short window. */
 .header-video video {
   display: block;
   width: 100%;
@@ -233,16 +236,24 @@ a:focus-visible {
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--ink-3);
+  text-wrap: pretty;
 }
+
+.about {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  text-wrap: pretty;
+}
+
+.landing footer { margin-top: 3rem; }
 
 @media (min-width: 40rem) {
   .landing { padding-top: 3.5rem; }
   .landing .wordmark { --wordmark-width: 15rem; }
 
   .landing .header-video {
+    grid-column: text;
     margin-top: 2.25rem;
-    justify-self: center;
-    width: min(100% - 3rem, 64rem, max(30rem, 50vh * 1920 / 824));
   }
 
   .header-video video {
@@ -251,13 +262,27 @@ a:focus-visible {
   }
 
   .header-video figcaption { margin-inline: 0; }
+
+  /* The sentences keep the left edge and the badge takes the right one, level
+   * with the first line. */
+  .pitch {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between;
+    column-gap: 2.5rem;
+    margin-top: 2.25rem;
+  }
+
+  .pitch .about { grid-area: 1 / 1; margin-top: 0; }
+  .pitch .action { grid-area: 1 / 2; margin: -8px -14px 0 0; }
 }
 
 /* The single action on the page: Apple's App Store badge, used as supplied:
  * no recolouring, no resizing below 40px tall, and a quarter of its height in
  * clear space all round (the padding here is that quarter). There is one badge
- * on the page, or it stops being the action. */
-.action { margin-top: 1rem; }
+ * on the page, or it stops being the action. The negative margin lines the badge
+ * itself, not its padding, up with the text. */
+.action { margin: 1.5rem 0 0 -14px; }
 
 .badge {
   display: inline-block;
@@ -276,13 +301,6 @@ a:focus-visible {
   outline-offset: 0;
   border-radius: 8px;
 }
-
-.about {
-  margin-top: 1.25rem;
-  text-wrap: pretty;
-}
-
-.landing footer { margin-top: 3rem; }
 
 /* Support: the questions that actually arrive ---------------------------- */
 
