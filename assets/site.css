@@ -239,6 +239,8 @@ a:focus-visible {
   text-wrap: pretty;
 }
 
+.pitch { margin-top: 0.75rem; }
+
 .about {
   max-width: 34rem;
   margin-top: 1.25rem;
@@ -282,7 +284,7 @@ a:focus-visible {
  * clear space all round (the padding here is that quarter). There is one badge
  * on the page, or it stops being the action. The negative margin lines the badge
  * itself, not its padding, up with the text. */
-.action { margin: 1.5rem 0 0 -14px; }
+.action { margin: 0 0 0 -14px; }
 
 .badge {
   display: inline-block;
