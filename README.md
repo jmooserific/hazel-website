@@ -147,7 +147,7 @@ it at 3840×1646 with `docs/app-store/make-header.sh`, into
 `final/header/hazel-header.mp4` under its output folder. From that file:
 
 ```bash
-ffmpeg -i hazel-header.mp4 -frames:v 936 -vf "scale=1920:-2,crop=1920:822" -an \
+ffmpeg -i hazel-header.mp4 -frames:v 936 -vf "scale=1920:824" -an \
   -c:v libx264 -profile:v high -crf 28 -preset slow -pix_fmt yuv420p \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -movflags +faststart assets/hazel-header.mp4
@@ -155,9 +155,7 @@ ffmpeg -i assets/hazel-header.mp4 -frames:v 1 -q:v 4 assets/hazel-header-poster.
 ffmpeg -i assets/hazel-header.mp4 -frames:v 1 -vf "scale=-2:630,crop=1200:630" -q:v 3 assets/og.jpg
 ```
 
-The current file was made from a 1920×824 copy of that render rather than from
-the full-size one, which is why it is two pixels taller than those commands
-give. `width` and `height` on the `<video>` and the `aspect-ratio` in
+`width` and `height` on the `<video>` and the `aspect-ratio` in
 `assets/site.css` match the file.
 
 It autoplays, so everyone who visits downloads it: about 5MB. Keep it near
