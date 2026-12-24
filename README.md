@@ -26,10 +26,9 @@ there.
 Every internal link is relative, so the site works from any mount point — the
 domain root, a `user.github.io/repo/` project page, or a local server pointed at
 a parent directory. The only absolute URLs are the two Open Graph tags, which
-have to be absolute for a crawler to resolve them, and the outbound links —
-the App Store and the six museum pages the gallery credit points at. Outbound
-links are not requests: nothing is fetched from those hosts unless a reader
-clicks, so the privacy page's claim holds.
+have to be absolute for a crawler to resolve them, and the
+App Store link. An outbound link is not a request: nothing is fetched from that
+host unless a reader clicks, so the privacy page's claim holds.
 
 ## Working on it locally
 
@@ -41,6 +40,17 @@ Then open <http://localhost:8000/>. A server rather than `file://`: the routes
 are directories, and browsers won't resolve `privacy/` to `privacy/index.html`
 over `file://`, so cross-page links break there even though the CSS and images
 load fine.
+
+## The landing page
+
+Wordmark, video, App Store badge, a few sentences, flush left on one
+shared edge. Paragraphs are never centered. It's short on purpose: the App Store listing carries the detail and the
+screenshots, and this page's job is to get someone there. The sentences follow
+the listing (`docs/app-store/listing.md` in the app repo), so when that changes,
+check them, along with the meta description and the Open Graph tags.
+
+The badge should be on screen without scrolling on a phone and on a laptop.
+That is what sets the video's height cap in `assets/site.css`.
 
 ## Where the design came from
 
@@ -72,17 +82,11 @@ internal name of its targets, module and source folder, so paths into it like
 
 | File | What it is |
 |---|---|
-| *(inline in `index.html`)* | A real cut from `PuzzleEngine`, 63 pieces (a 64 target lands on a 7×9 grid), seed 9. Drawn with `stroke="currentColor"` so CSS themes it. Sits in the reading column beside the paragraph that explains it. |
-| `assets/og.png` | The same engine and seed, 12 pieces, rendered flat for link previews. Far fewer pieces because a 63-piece cut turns to mush at thumbnail size. |
+| `assets/og.jpg` | The video's first frame at 1200×630, for link previews. |
 | `assets/apple-touch-icon.png`, `assets/favicon.png` | The app icon, exported from `AppIcon.icon` by Icon Composer's `ictool`. See *Regenerating the icon*. |
 | *(inline in `index.html`)* | The wordmark, outlined. Same string, face, per-pair kern table and gradient ink as `Joinery/Home/HomeWordmark.swift`. |
-| `assets/home-iphone.{webp,jpg}`, `assets/home-ipad.{webp,jpg}` | Home on each device, as a `.devices` pair under the opening paragraph — the "on iPhone and iPad" of that paragraph, shown. |
-| `assets/piece.{webp,jpg}` | Pieces close up with the picture popover open, rims shaded from one direction — the shaded rims, in "The pieces". |
-| `assets/generate.{webp,jpg}` | The cut mid-animation on iPad: the left of the picture already in pieces, the grid on the right still plain, the orange cutting heads between. |
-| `assets/presets.{webp,jpg}` | The create sheet on Medium: the four difficulty tiles, the three chips under them, then the picture's text. Pairs with `custom`. |
-| `assets/custom.{webp,jpg}` | The same sheet on Custom, with the piece count, rotation and snap distance each on its own control. |
-| `assets/hazel.mp4` | One puzzle start to finish — picking a painting, watching the cut, solving it. 2:15, 496×1080, with the app's sound as a stereo AAC track. |
-| `assets/hazel-poster.jpg` | Frame 2004 of the source recording (0:34.8): zoomed in on a few joined pieces of a Monet, brushwork and signature close up. Shown until someone presses play. |
+| `assets/hazel-header.mp4` | A van Gogh being cut in Freeform by the app's own drawing code, then sliding off the table. A 15.6 s seamless loop, 1920×824, silent. |
+| `assets/hazel-header-poster.jpg` | Its first frame: shown while it loads, and in its place with Reduce Motion on. |
 
 ### Regenerating the icon
 
@@ -106,28 +110,8 @@ The export comes out masked to the squircle with transparent corners. That is
 right for the favicon, which a browser draws as it is. The touch icon goes over
 `bg.png` first, because iOS applies its own mask and would fill transparent
 corners with black. Both are converted from Display P3 to sRGB before `-strip`,
-for the reason given under *Replacing the screenshots*.
-
-### Regenerating the cut
-
-`tools/cut-export` is a small executable that links the app's `PuzzleEngine` and
-prints one cut as SVG. It expects the app checkout beside this one
-(`../Hazel`). It is a development tool; the published site has no build step.
-
-```bash
-swift run --package-path tools/cut-export CutExport --width 1200 --height 800 --pieces 64 --seed 9
-```
-
-`--stroke` divides the width to get the stroke weight (default 620). Paste the
-output over the `<svg>` inside `<figure class="cut">`. Changing the seed changes
-the cut, which is the point — it is generated, not drawn.
-
-The tool reports **blanks** and **slivers** on stderr, which is how to shop for
-a seed. A *blank* is an interior side the algorithm chose to cut without a knob;
-on a still picture one reads as a false edge and pulls the eye, so a seed for
-this page wants zero. A *sliver* is the short flat side a staggered junction
-leaves between a diagonal pair — there are dozens in every cut and they are
-meant to be there. Seed 9 at 64 has no blanks; seeds 6, 11 and 12 have two.
+because `-strip` discards the
+profile and P3 values read as sRGB look muddy.
 
 ### Regenerating the wordmark
 
@@ -156,142 +140,44 @@ colors there is an edit to those four values, not a re-run.
 
 Re-run this if `HomeWordmark.kernEm` changes in the app.
 
-### The walkthrough video
+### The header video
 
-`assets/hazel.mp4` sits directly under the subtitle, in the reading column
-rather than the breakout — it is a phone screen, so it takes a phone's width
-and is centered in the column, and blown up to the full measure it would be
-over 1200px tall. It is first because it is the strongest thing on the page: it
-shows the cut being drawn and the puzzle being solved, which is the whole
-argument, before a word of the argument is made.
-
-`preload="none"` and a poster frame, so a visit that never presses play costs
-one 76KB JPEG rather than 11MB of video. There is no `autoplay`: the page has
-one action on it and this isn't it, and the recording has sound, so an
-autoplay would have to be `muted` to be allowed at all and would show the app
-with the half of it that's audio switched off.
-
-MP4 only. The usual reason to ship a WebM beside it is Safari, and Safari is the
-one browser guaranteed to have H.264 — a second encode would be bytes in the
-repository for no browser that needs them. Self-hosted, no player library and
-no script, or the privacy page stops being true.
-
-**Keep the audio.** The recording carries the app's sound, which is half of
-what the video shows, so the encode passes the audio through untouched with
-`-c:a copy` and never uses `-an`. The source's track is already AAC at around
-46kbps; re-encoding it would only lose quality for no saving.
-
-Check the source with `ffprobe` first. The current recording arrives as
-496×1080 with square pixels, and goes out at that size. A raw simulator capture
-can instead come out **anamorphic** (1206×1080 coded, with a `pasp` atom of
-180:437 that displays as 496×1080). `scale` works on the coded size and ignores
-that, so for one of those add `-vf "scale=496:1080,setsar=1"` to the encode.
+The same loop as the header on the App Store product page. The app repo renders
+it at 3840×1646 with `docs/app-store/make-header.sh`, into
+`final/header/hazel-header.mp4` under its output folder. From that file:
 
 ```bash
-ffmpeg -i "iPhone - Full Puzzle.mp4" \
-  -c:v libx264 -profile:v high -crf 23 -preset slow \
-  -pix_fmt yuv420p -fps_mode passthrough -c:a copy -movflags +faststart assets/hazel.mp4
-
-ffmpeg -i "iPhone - Full Puzzle.mp4" -vf "select=eq(n\,2004)" -fps_mode passthrough \
-  -frames:v 1 -q:v 3 assets/hazel-poster.jpg
+ffmpeg -i hazel-header.mp4 -frames:v 936 -vf "scale=1920:824" -an \
+  -c:v libx264 -profile:v high -crf 28 -preset slow -pix_fmt yuv420p \
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -movflags +faststart assets/hazel-header.mp4
+ffmpeg -i assets/hazel-header.mp4 -frames:v 1 -q:v 4 assets/hazel-header-poster.jpg
+ffmpeg -i assets/hazel-header.mp4 -frames:v 1 -vf "scale=-2:630,crop=1200:630" -q:v 3 assets/og.jpg
 ```
 
-496×1080 is 1.8× the 272px the video renders at. The last recording was scaled
-up to 552×1200 to make an even 2×, but upscaling adds no detail, only bytes, so
-this one ships at the size it was captured. `width`/`height` on the `<video>`
-match it. It keeps the capture's own frame rate, about 60fps and variable:
-`-fps_mode passthrough` copies every frame's timing rather than resampling.
-Dropping to 30fps saves almost nothing (7.1MB against 6.5MB at CRF 27), because
-most of each frame is still background and a repeated frame costs the encoder
-next to nothing. CRF 23 rather than 27 because 27 smears the brushwork in the
-close-ups, which is the one thing the page claims holds up close. It costs about
-4MB, and only for someone who presses play. `+faststart` puts the index at the front
-so it plays before it has finished arriving.
+`width` and `height` on the `<video>` and the `aspect-ratio` in
+`assets/site.css` match the file.
 
-The poster comes from the source recording by frame number, not from the
-encode by timestamp. The source is variable frame rate, and the 30fps encode
-keeps only about every other frame, so `-ss` on either one can land a frame or
-two away from the chosen one. It is a close-up: a few joined pieces of a Monet,
-near enough to see the brushwork and the signature, which is the page's
-argument about scans that hold up close.
+It autoplays, so everyone who visits downloads it: about 5MB. Keep it near
+that. It is silent and `muted`, because browsers refuse to autoplay anything
+else. The `media` query on its `<source>` keeps it from loading with Reduce
+Motion on, and `controls` lets anyone pause it, both without a script. On a
+phone it is cropped to 4:3 in CSS, because the full frame at that width is a
+strip.
 
-### Replacing the screenshots
-
-Each is a `<picture>` with a WebP source and a JPEG fallback. iPhone shots
-(1260×2736, an iPhone 17 Pro Max) go out at 660×1433; iPad shots (2048×2732, a
-13-inch iPad Pro) at 1064×1419, the same 2.4× over the width they render at
-(about 443px, see below). For an iPad shot, use `-resize 1064x` in the commands
-below.
-
-Ship the **whole screen**, uncropped. Cropping to the content was the earlier
-rule and it was wrong: a crop is a claim about what the app looks like that the
-app never makes, and the status bar and the island are what anyone holding the
-phone actually sees. The cost is height — one 6.9-inch screen at the full
-reading measure runs past 1200px — so a screen is shown at 17rem, a phone's
-width, centered in the column, and renders at 272px.
-
-`.shot` is one screen. `.shots` is a pair side by side at that same width, for
-shots that only argue together — the presets and the three dials behind them.
-Reach for `.shot` unless the second one is doing work the first can't.
-
-An iPad screen is squarer, so at a phone's width it would come out shorter
-than the phone shots around it and read as the smaller screen. `.shot.ipad`
-widens a single one to 27.7rem, which lands it at a phone shot's height.
-`.shots.devices` is the iPhone-and-iPad pair: its columns are in the ratio of
-the two aspect ratios (46fr 75fr), so both come out the same height. If a
-capture size changes, those numbers change with it.
-
-```bash
-magick shot.png -resize 660x -strip -quality 82 -sampling-factor 4:2:0 -interlace Plane assets/NAME.jpg
-magick shot.png -resize 660x -strip -define webp:method=6 -quality 80 assets/NAME.webp
-```
-
-Check the capture's color profile first with `sips -g profile shot.png`. Most
-simulator captures come out tagged sRGB, and the commands above are right for
-those. Some come out **Display P3**, and `-strip` throws that profile away, so
-the P3 values get read as sRGB and the picture goes visibly muddy, the reds and
-greens especially. For a P3 capture, pull the profile out and put it back after
-the strip, on both the JPEG and the WebP; browsers honor it in both:
-
-```bash
-magick shot.png /tmp/shot.icc
-magick shot.png -resize 660x -strip -profile /tmp/shot.icc -quality 82 -sampling-factor 4:2:0 -interlace Plane assets/NAME.jpg
-magick shot.png -resize 660x -strip -profile /tmp/shot.icc -define webp:method=6 -quality 80 assets/NAME.webp
-```
-
-`width`/`height` on the `<img>` match the export (660×1433, or 1064×1419 for iPad), so the page reserves the right
-space and doesn't reflow while they load. All of them are `loading="lazy"`;
-they all sit below the fold. The video does not — it is the first thing under
-the subtitle — but `preload="none"` means only its poster is fetched.
-
-Images carry a 1px `--rule` border. The board shots bring the app's own ground
-with them and would separate from the page without one, but the create sheet is
-white to its edges and dissolves into the paper otherwise; the border is on all
-of them, and on the video, so the set stays consistent.
-
-Quality 82 rather than the 78 the crops used. A whole screen at 660px puts the
-board's fine cut lines into about a third the pixels they had before, and 78
-frays them; the difference is around 20KB a shot.
-
-660px is 2.4× the 272px they render at, not 2×. The extra is for the cut lines
-again: they are one device pixel wide in the capture and the first thing to go
-soft, and a shot resized to 544 has visibly fewer of them than one resized to
-660 and drawn at the same size.
+MP4 only: every browser plays H.264. Self-hosted, no player library and no
+script, or the privacy page stops being true.
 
 ## The App Store link
 
-It appears twice in `index.html`: once after the opening two paragraphs, once
-in the footer. Both use the same href, and there's an HTML comment above each
-marking which is which.
-
-The first is Apple's "Download on the App Store" badge, as supplied by Apple
+It appears once, under the video. It is Apple's "Download on the App Store"
+badge, as supplied by Apple
 Marketing Tools (toolbox.marketingtools.apple.com): `assets/app-store-black.svg`
 on light and `assets/app-store-white.svg` on dark, switched by a `<picture>`
 media query. Apple's rules are to use it unmodified, at least 40px tall, with a
-quarter of its height in clear space around it. It's drawn at 48px with 12px of
-padding. The footer one is a plain "On the App Store" link among the other plain
-links, a way back to the first rather than a second ask. If a second badge ever
-appears on the page, neither of them is the action any more.
+quarter of its height in clear space around it. It's drawn at 56px with 14px of
+padding. If a second badge ever appears on the page, neither of them is the
+action any more.
 
 All three pages also carry a Smart App Banner
 (`<meta name="apple-itunes-app" content="app-id=6802787791">`). The page doesn't
