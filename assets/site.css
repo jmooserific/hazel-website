@@ -23,14 +23,12 @@
   --ink-3: rgba(25, 23, 18, 0.62); /* Ink, secondary */
   --rule: rgba(25, 23, 18, 0.14);  /* Rule */
   --panel: #F2F0EB;          /* TrayPalette.panelPaper */
-  --line: rgba(25, 23, 18, 0.62);  /* the cut, drawn */
   --underline: rgba(25, 23, 18, 0.3);
   --accent: #E8A200;         /* AccentColor, Marigold */
   --wordmark-ink-start: rgba(187, 120, 0, 0.8);  /* WordmarkInkStart */
   --wordmark-ink-end: rgba(106, 52, 28, 0.8);    /* WordmarkInkEnd */
 
   --measure: 36rem;
-  --inset: 0rem;             /* the cut's breakout; 0 until there's room for it */
   --radius-image: 3px;       /* board card radius */
 
   --stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -46,7 +44,6 @@
     --ink-3: rgba(244, 241, 233, 0.5); /* Text on felt, secondary */
     --rule: rgba(255, 255, 255, 0.13); /* Hairline on felt */
     --panel: #332E28;        /* Felt base */
-    --line: rgba(244, 241, 233, 0.55);
     --underline: rgba(244, 241, 233, 0.35);
     --wordmark-ink-start: #A36200;
     --wordmark-ink-end: #6A341C;
@@ -69,31 +66,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* One column. `text` is the reading measure; `wide` is the small breakout the
- * cut gets, because it is the one thing on the page worth looking at closely.
- * The outer minmax keeps the margins wide on a large screen instead of letting
- * the column drift toward the edges.
- *
- * `--inset` stays 0 until the viewport can hold the measure plus the breakout.
- * Below that the breakout would come out of the reading column instead of out
- * of the margins, which squeezes the text to about a third of the screen. */
+/* One column at the reading measure, with margins that never close up. */
 .page {
   display: grid;
   grid-template-columns:
     [full-start] minmax(1.5rem, 1fr)
-    [wide-start] minmax(0, var(--inset))
     [text-start] minmax(0, var(--measure)) [text-end]
-    minmax(0, var(--inset)) [wide-end]
     minmax(1.5rem, 1fr) [full-end];
   padding: 5rem 0 6rem;
 }
 
 .page > * { grid-column: text; }
-.page > .wide { grid-column: wide; }
-
-@media (min-width: 52rem) {
-  .page { --inset: 5rem; }
-}
 
 @media (min-width: 60rem) {
   .page { padding-top: 7.5rem; }
@@ -185,19 +168,7 @@ p:first-child { margin-top: 0; }
   color: var(--ink-3);
 }
 
-.subtitle + p,
 .meta + p { margin-top: 2rem; }
-
-/* The closing fact, stated flatly, the way a catalog states materials — its
- * own line and its own air, but full ink. Knocked back it read as fine print,
- * which is the opposite of what the sentence is doing. */
-.spec {
-  margin-top: 1.75rem;
-}
-
-/* The closer after it gets the same air, so the spec line keeps a clear
- * margin on both sides instead of reading as the top of a pair. */
-.spec + p { margin-top: 1.75rem; }
 
 /* Sections --------------------------------------------------------------- */
 
@@ -227,26 +198,77 @@ a:focus-visible {
   border-radius: 1px;
 }
 
-/* The single action on the page: Apple's App Store badge, used as supplied —
- * no recolouring, no resizing below 40px tall, and a quarter of its height in
- * clear space all round (the margin and padding here more than cover it). The
- * footer keeps the same href as a plain link; there is one badge on the page,
- * or it stops being the action. */
-.action {
-  margin-top: 2.25rem;
+/* The landing page -------------------------------------------------------
+ *
+ * Wordmark, video, badge, a few sentences, all on one axis. The sizes are
+ * chosen so that the badge is on screen without scrolling on a phone and on a
+ * laptop; check that if anything above it grows. */
+
+.landing {
+  padding: 2.5rem 0 3rem;
   text-align: center;
 }
 
+.landing .wordmark { justify-content: center; }
+
+.landing .header-video {
+  grid-column: full;
+  margin: 1.75rem 0 0;
+}
+
+/* On a phone the video runs edge to edge and is cropped to 4:3, because the
+ * whole frame at that width is a strip under 170px tall. Wider screens get the
+ * whole frame. The height cap keeps the badge in view on a short window. */
+.header-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+.header-video figcaption {
+  margin: 0.75rem 1.5rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+@media (min-width: 40rem) {
+  .landing { padding-top: 3.5rem; }
+  .landing .wordmark { --wordmark-width: 15rem; }
+
+  .landing .header-video {
+    margin-top: 2.25rem;
+    justify-self: center;
+    width: min(100% - 3rem, 64rem, max(30rem, 50vh * 1920 / 824));
+  }
+
+  .header-video video {
+    aspect-ratio: 1920 / 824;
+    border-radius: var(--radius-image);
+  }
+
+  .header-video figcaption { margin-inline: 0; }
+}
+
+/* The single action on the page: Apple's App Store badge, used as supplied:
+ * no recolouring, no resizing below 40px tall, and a quarter of its height in
+ * clear space all round (the padding here is that quarter). There is one badge
+ * on the page, or it stops being the action. */
+.action { margin-top: 1rem; }
+
 .badge {
   display: inline-block;
-  padding: 12px;
+  padding: 14px;
   line-height: 0;
 }
 
 .badge img {
   display: block;
   width: auto;
-  height: 48px;
+  height: 56px;
 }
 
 .badge:focus-visible {
@@ -255,111 +277,12 @@ a:focus-visible {
   border-radius: 8px;
 }
 
-/* Figures ---------------------------------------------------------------- */
-
-figure { margin: 0; }
-
-/* The cut: a real cut from the engine at a fixed seed, drawn rather than
- * pictured, so it is sharp at any size and themed by CSS. It sits in the
- * reading column with the paragraph that explains it, not in the breakout —
- * it is evidence for the text beside it now, not the thing you land on. */
-.cut {
-  margin: 2.5rem 0 2rem;
-  color: var(--line);
+.about {
+  margin-top: 1.25rem;
+  text-wrap: pretty;
 }
 
-.cut svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* The same label the section heads use, one notch quieter — the app's tray
- * section label, which is a system face, not the mono fact line. */
-figcaption {
-  margin-top: 0.9rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* The shots are whole screens, uncropped, which makes them tall: one at the
- * full reading measure runs past 1200px, and a reader scrolls a phone's length
- * to get past a single picture. So a screen is shown at a phone's width, not
- * the column's, and centered — the text is ranged left and a tall centered
- * plate sits in it the way a plate sits in a book.
- *
- * `.shot` is one screen, `.shots` a pair side by side at the same width, for
- * the two that only argue together: the presets, and the three dials behind
- * them. The pair stays two-up all the way down; a single column would only
- * make each one taller.
- *
- * An iPad screen is squarer than a phone's. `.ipad` gives a single one the
- * width that brings it to a phone shot's height, so it reads as the bigger
- * screen it is rather than a smaller one. `.devices` is the phone-and-iPad
- * pair: the columns are in the ratio of the two screens' aspect ratios
- * (660/1433 and 1064/1419), which puts both at the same height. The phone keeps
- * the 17rem every other phone shot has, so the iPad beside it comes out at
- * that full height too, and the pair takes the wide column to fit: the point
- * of the pair is how much more room the iPad gives you. */
-.shot,
-.shots {
-  margin-top: 2.5rem;
-  text-align: center;
-}
-
-.shot picture,
-.shots {
-  display: block;
-  max-width: 17rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  max-width: 35rem;
-}
-
-.shots figcaption { grid-column: 1 / -1; }
-
-.shot.ipad picture { max-width: 27.7rem; }
-
-.shots.devices {
-  grid-template-columns: 46fr 75fr;
-  max-width: 45.7rem;
-}
-
-/* The recording is that same screen, at that same width. */
-.clip { margin-top: 2.25rem; }
-
-.clip video {
-  max-width: 17rem;
-}
-
-.clip video,
-.shot img,
-.shots img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-left: auto;
-  margin-right: auto;
-  background: var(--panel);
-  /* A hairline, not a shadow. The board shots carry the app's own ground and
-   * separate from the page on their own; the create sheet is white to its
-   * edges and would otherwise dissolve into the paper. */
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-image);
-}
-
-.clip figcaption,
-.shot figcaption,
-.shots figcaption { text-align: center; }
+.landing footer { margin-top: 3rem; }
 
 /* Support: the questions that actually arrive ---------------------------- */
 
