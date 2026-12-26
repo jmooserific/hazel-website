@@ -231,13 +231,15 @@ a:focus-visible {
   background: var(--panel);
 }
 
-.header-video figcaption {
-  margin: 0.75rem 1.5rem 0;
+.landing figcaption {
+  margin-top: 0.75rem;
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--ink-3);
   text-wrap: pretty;
 }
+
+.header-video figcaption { margin-inline: 1.5rem; }
 
 .pitch { margin-top: 0.75rem; }
 
@@ -245,6 +247,35 @@ a:focus-visible {
   max-width: 34rem;
   margin-top: 1.25rem;
   text-wrap: pretty;
+}
+
+/* Two phone screens. On a phone they scroll sideways and snap, edge to edge,
+ * with the second one showing at the side; that is all the carousel there is,
+ * and it needs no script. A wider screen has room for both. */
+.previews {
+  grid-column: full;
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-inline: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+}
+
+.previews figure {
+  flex: 0 0 min(17rem, 72vw);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.previews video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 1560;
+  background: var(--panel);
+  border-radius: var(--radius-image);
 }
 
 .landing footer { margin-top: 3rem; }
@@ -264,6 +295,15 @@ a:focus-visible {
   }
 
   .header-video figcaption { margin-inline: 0; }
+
+  .previews {
+    grid-column: text;
+    gap: 2rem;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .previews figure { flex-basis: 20rem; }
 
   /* The sentences keep the left edge and the badge takes the right one, level
    * with the first line. */

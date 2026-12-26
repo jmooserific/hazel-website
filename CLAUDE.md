@@ -21,8 +21,7 @@ The short version, plus how it applies to this site:
   never "we". Brief, warm, and glad rather than boastful.
 - Specifics over adjectives: names, numbers, and the physical table.
 - Explain unfamiliar ideas the first time they appear on a page. Don't explain
-  everyday puzzle words like knob or
-  border; that talks down to the reader.
+  everyday puzzle words like knob or border; that talks down to the reader.
 - Leave the page title and subtitle ("Jigsaw puzzles cut from scratch") alone
   unless asked. The guide's subtitle sample is for the App Store, not the site.
 - Show how Hazel differs through what it has and doesn't have. Never name,
@@ -39,7 +38,8 @@ comes first. If its substance changes, update the date at the top.
 ## When you change copy
 
 - The home page is deliberately short: wordmark, video, badge, a few sentences
-  that follow the App Store listing. `README.md` says why. Keep it in step.
+  that follow the App Store listing, and the two iPhone previews. `README.md`
+  says why. Keep it in step.
 - Never center a paragraph. Text is set flush left.
 - Keep the title, meta description and Open Graph tags in step with the home
   page's opening.
