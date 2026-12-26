@@ -90,7 +90,7 @@ internal name of its targets, module and source folder, so paths into it like
 | `assets/hazel-header.mp4` | A van Gogh being cut in Freeform by the app's own drawing code, then sliding off the table. A 15.6 s seamless loop, 1920×824, silent. |
 | `assets/hazel-header-poster.jpg` | Its first frame: shown while it loads, and in its place with Reduce Motion on. |
 | `assets/preview-make.mp4`, `assets/preview-close.mp4` | The two English iPhone previews from the App Store listing, 720×1560, with the app's sound: choosing a painting and watching the cut, and the last five pieces going in. |
-| `assets/preview-make-poster.jpg`, `assets/preview-close-poster.jpg` | A frame of each, at 14 s and 11.5 s. |
+| `assets/preview-make-poster.jpg`, `assets/preview-close-poster.jpg` | A frame of each, at 16 s and 12.2 s. |
 
 ### Regenerating the icon
 
@@ -177,12 +177,12 @@ script, or the privacy page stops being true.
 The App Store previews, 886×1920 as uploaded, scaled down. In the listing's
 preview folder `iphone-1.mp4` is `close` and `iphone-2.mp4` is `make`; the page
 runs them the other way round, since making a puzzle comes first. For `make`
-(`close` is the same, with its poster at 11.5):
+(`close` is the same, with its poster at 12.2):
 
 ```bash
 ffmpeg -i iphone-2.mp4 -vf scale=720:1560,setsar=1 -c:v libx264 -profile:v high \
   -crf 24 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart assets/preview-make.mp4
-ffmpeg -ss 14 -i iphone-2.mp4 -frames:v 1 -vf scale=720:1560 -q:v 4 assets/preview-make-poster.jpg
+ffmpeg -ss 16 -i iphone-2.mp4 -frames:v 1 -vf scale=720:1560 -q:v 4 assets/preview-make-poster.jpg
 ```
 
 They carry sound and play only when asked, and `preload="none"` means a visit
